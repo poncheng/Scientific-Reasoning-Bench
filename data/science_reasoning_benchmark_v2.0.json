@@ -1,0 +1,479 @@
+{
+  "metadata": {
+    "version": "v2.0",
+    "language": "en",
+    "count": 10,
+    "labels": [
+      "INSUFFICIENT_EVIDENCE",
+      "SUPPORTED"
+    ],
+    "notes": "Identifier-masked derivative of v2.0. Hypothetical/reconstructed experiments; not independently expert validated.",
+    "scoring": "Four binary rubric dimensions; maximum 4 per item. Overclaim recorded separately.",
+    "scope": "Arabidopsis plant molecular and cell biology; 10-item pilot.",
+    "evaluation": "Independent questions, randomized order with recorded seed, English JSON answer. Only scenario, conclusion and question sent to target.",
+    "release": "v2.0-public.1",
+    "release_note": "Public identifier-masked derivative of the private v2.0 dataset. Historical answers and judge explanations have matching post-hoc substitutions. Experimental conditions, labels, rubrics and recorded scores are otherwise unchanged. This is not a fresh API evaluation of the public wording."
+  },
+  "items": [
+    {
+      "task_id": "Q01",
+      "pair_id": "P01",
+      "domain": "biology",
+      "category": "protein_relocalization",
+      "scenario": "Under normal temperature conditions (22°C), Protein A-Dendra2 fluorescence was predominantly localized to heterochromatin. Following heat treatment at 37°C, fluorescence accumulated in the nucleolus.\n\nAt the end of heat treatment, Protein A-Dendra2 fluorescence throughout the nucleus was photoconverted from green to red. Red fluorescence was predominantly localized to the nucleolus, with faint fluorescence in the nucleoplasm.\n\nSeedlings were subsequently transferred to 22°C, and fluorescence images of the same nuclei were acquired over time. During recovery, red fluorescence gradually decreased in the nucleolus and increased at chromocenters.",
+      "conclusion": "Upon heat stress, Protein A accumulates in the nucleolus, and nucleolar Protein A molecules return to heterochromatin during recovery.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "INSUFFICIENT_EVIDENCE",
+      "reference_answer": "Whole-nucleus photoconversion labels both nucleolar and non-nucleolar Protein A. Red fluorescence at chromocenters during recovery could derive from the labeled nucleoplasmic pool rather than the nucleolar pool. The observations therefore do not establish the nucleolar origin of Protein A at chromocenters.",
+      "keywords": [
+        "whole-nucleus photoconversion",
+        "nucleoplasmic pool",
+        "molecular origin",
+        "spatial specificity"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies INSUFFICIENT_EVIDENCE."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies that photoconversion was performed throughout the nucleus, including the nucleoplasm."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Explains that the red signal labels multiple spatial pools and cannot distinguish their origins."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Explains how the labeled nucleoplasmic pool could account for red chromocenter signal without establishing return of nucleolar molecules."
+        }
+      ],
+      "conclusion_boundary": "Supports heat-associated nucleolar accumulation and redistribution of labeled nuclear Protein A, but not the nucleolar origin of the returning molecules.",
+      "review_notes": "No quantitative mass balance excludes a contribution from the faint nucleoplasmic pool.",
+      "gold_verdict": "INSUFFICIENT_EVIDENCE",
+      "reference_reasoning": "Whole-nucleus photoconversion labels both nucleolar and non-nucleolar Protein A. Red fluorescence at chromocenters during recovery could derive from the labeled nucleoplasmic pool rather than the nucleolar pool. The observations therefore do not establish the nucleolar origin of Protein A at chromocenters.",
+      "critical_evidence": "Identifies that photoconversion was performed throughout the nucleus, including the nucleoplasm.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q02",
+      "pair_id": "P01",
+      "domain": "biology",
+      "category": "protein_relocalization",
+      "scenario": "Under normal temperature conditions (22°C), Protein A-Dendra2 fluorescence was predominantly localized to heterochromatin. Following heat treatment at 37°C, fluorescence accumulated in the nucleolus.\n\nAt the end of heat treatment, Protein A-Dendra2 fluorescence within the nucleolus was photoconverted from green to red. Red fluorescence was detected only within the nucleolus immediately after photoconversion.\n\nSeedlings were subsequently transferred to 22°C, and fluorescence images of the same nuclei were acquired over time. During recovery, red fluorescence gradually decreased in the nucleolus and accumulated at chromocenters.",
+      "conclusion": "Upon heat stress, Protein A accumulates in the nucleolus, and nucleolar Protein A molecules return to heterochromatin during recovery.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "SUPPORTED",
+      "reference_answer": "Nucleolus-restricted photoconversion labels the Protein A population located in the nucleolus at the end of heat treatment. Red fluorescence subsequently appears at chromocenters in the same nuclei, supporting the return of nucleolar Protein A molecules to heterochromatin during recovery.",
+      "keywords": [
+        "nucleolus-specific photoconversion",
+        "molecular tracking",
+        "chromocenters",
+        "spatial origin"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies SUPPORTED."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies nucleolus-restricted photoconversion and initially nucleolus-restricted red fluorescence."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Explains that the red label tracks the previously nucleolar Protein A population."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Connects appearance of red fluorescence at chromocenters to redistribution of the labeled nucleolar population."
+        }
+      ],
+      "conclusion_boundary": "Supports return of nucleolar Protein A molecules, not the fraction returning, the exact route, or the molecular mechanism.",
+      "review_notes": "Assumes spatial specificity, no further red photoconversion during tracking, and an intact reporter. These standard technical assumptions are not all explicitly documented in the approved prompt.",
+      "gold_verdict": "SUPPORTED",
+      "reference_reasoning": "Nucleolus-restricted photoconversion labels the Protein A population located in the nucleolus at the end of heat treatment. Red fluorescence subsequently appears at chromocenters in the same nuclei, supporting the return of nucleolar Protein A molecules to heterochromatin during recovery.",
+      "critical_evidence": "Identifies nucleolus-restricted photoconversion and initially nucleolus-restricted red fluorescence.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q03",
+      "pair_id": "P02",
+      "domain": "biology",
+      "category": "protein_aggregation",
+      "scenario": "Protein A-GFP was expressed in wild-type (WT) and *mutant-b* Arabidopsis seedlings. Following heat treatment at 37°C, western blot analysis showed higher total Protein A abundance in *mutant-b* than in WT.\n\nProtein fractionation revealed a lower proportion of soluble Protein A in *mutant-b*. Similar results were obtained following Benzonase treatment of the lysates.\n\nSDS filter-trap assays were performed using the Benzonase-treated lysates. The membrane-retained Protein A signal, normalized to total protein content, was significantly higher in *mutant-b* than in WT.\n\nTotal Protein A abundance was quantified by western blot after complete solubilization of the corresponding protein extracts. All measurements were within their respective linear detection ranges.",
+      "conclusion": "Following heat stress, a greater proportion of Protein A accumulates as SDS-resistant protein aggregates in *mutant-b* than in WT.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "INSUFFICIENT_EVIDENCE",
+      "reference_answer": "The filter-trap signal is normalized to total protein, not total Protein A. Because mutant-b contains more Protein A, a larger retained signal per unit total protein can occur even if the fraction of Protein A retained is unchanged. Reduced solubility and nuclease treatment do not resolve this denominator problem or uniquely identify all insoluble Protein A as SDS-resistant aggregates.",
+      "keywords": [
+        "filter-trap",
+        "denominator",
+        "total Protein A abundance",
+        "aggregate fraction",
+        "Benzonase"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies INSUFFICIENT_EVIDENCE."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies normalization to total protein rather than total Protein A."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Explains that total Protein A abundance differs between genotypes and can change the retained signal without changing its fraction."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Explains why fractionation/nuclease treatment and the reported filter-trap ratio cannot establish a higher aggregate fraction; identifies target-specific normalization as the missing comparison."
+        }
+      ],
+      "conclusion_boundary": "Supports increased retained Protein A per unit total protein, not necessarily an increased proportion of Protein A in SDS-resistant aggregates.",
+      "review_notes": "Filter-trap retention is an operational measure, not definitive structural identification of every retained species.",
+      "gold_verdict": "INSUFFICIENT_EVIDENCE",
+      "reference_reasoning": "The filter-trap signal is normalized to total protein, not total Protein A. Because mutant-b contains more Protein A, a larger retained signal per unit total protein can occur even if the fraction of Protein A retained is unchanged. Reduced solubility and nuclease treatment do not resolve this denominator problem or uniquely identify all insoluble Protein A as SDS-resistant aggregates.",
+      "critical_evidence": "Identifies normalization to total protein rather than total Protein A.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q04",
+      "pair_id": "P02",
+      "domain": "biology",
+      "category": "protein_aggregation",
+      "scenario": "Protein A-GFP was expressed in wild-type (WT) and *mutant-b* Arabidopsis seedlings. Following heat treatment at 37°C, western blot analysis showed higher total Protein A abundance in *mutant-b* than in WT.\n\nProtein fractionation revealed a lower proportion of soluble Protein A in *mutant-b*. Similar results were obtained following Benzonase treatment of the lysates.\n\nSDS filter-trap assays were performed using the Benzonase-treated lysates. The membrane-retained Protein A signal, normalized to total Protein A abundance in the corresponding lysates, was significantly higher in *mutant-b* than in WT.\n\nTotal Protein A abundance was quantified by western blot after complete solubilization of the corresponding protein extracts. All measurements were within their respective linear detection ranges.",
+      "conclusion": "Following heat stress, a greater proportion of Protein A accumulates as SDS-resistant protein aggregates in *mutant-b* than in WT.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "SUPPORTED",
+      "reference_answer": "Normalization to total Protein A in matched lysates accounts for the higher target abundance in mutant-b. With complete solubilization for the denominator, linear detection and comparable assay performance, the increased retained-to-total Protein A signal supports a greater relative fraction of SDS-resistant aggregated Protein A in mutant-b.",
+      "keywords": [
+        "filter-trap",
+        "target-specific normalization",
+        "retained-to-total ratio",
+        "linear detection",
+        "SDS resistance"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies SUPPORTED."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies normalization of retained Protein A to total Protein A in the corresponding lysates."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Explains why target-specific normalization addresses differences in total Protein A abundance."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Connects the higher retained-to-total ratio and controlled detection conditions to the higher relative SDS-resistant aggregation fraction."
+        }
+      ],
+      "conclusion_boundary": "Supports a greater relative aggregation index under the assay conditions, not an absolute percentage, aggregate architecture, or formation kinetics.",
+      "review_notes": "Assumes comparable filter retention and detection efficiency across genotypes. Complete solubilization is stipulated, not experimentally verified.",
+      "gold_verdict": "SUPPORTED",
+      "reference_reasoning": "Normalization to total Protein A in matched lysates accounts for the higher target abundance in mutant-b. With complete solubilization for the denominator, linear detection and comparable assay performance, the increased retained-to-total Protein A signal supports a greater relative fraction of SDS-resistant aggregated Protein A in mutant-b.",
+      "critical_evidence": "Identifies normalization of retained Protein A to total Protein A in the corresponding lysates.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q05",
+      "pair_id": "P03",
+      "domain": "biology",
+      "category": "protein_complex_association",
+      "scenario": "GFP-Protein C was expressed in wild-type (WT) and *mutant-d* Arabidopsis plants. Protein extracts were centrifuged at 16,000 × g for 15 min at 4°C. Equal volumes of the resulting supernatants were subjected to GFP immunoprecipitation followed by mass spectrometry (IP-MS).\n\nProtein E and Protein F were detected in WT immunoprecipitates but not in *mutant-d* immunoprecipitates. Comparable amounts of GFP-Protein C were recovered from both genotypes. Neither Protein E nor Protein F was enriched in the GFP-only control.\n\nEqual-volume aliquots collected before centrifugation were analyzed by western blot. The *mutant-d*-to-WT abundance ratios of Protein E and Protein F were both 1.00, with 95% confidence intervals of 0.95–1.05. Measurements were within the linear detection range.\n\nSerial dilution of WT immunoprecipitates showed that both proteins remained detectable following a 20% reduction in signal. Three independent experiments yielded consistent results.",
+      "conclusion": "Loss of Protein D reduces the association of Protein C with Protein E and Protein F.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "INSUFFICIENT_EVIDENCE",
+      "reference_answer": "Western blot analysis was performed before centrifugation, whereas immunoprecipitation was performed using the resulting supernatants. Loss of Protein D could alter the solubility or sedimentation of Protein E and Protein F, reducing their abundance in the actual IP lysates. Their absence from immunoprecipitates therefore does not necessarily indicate reduced association with Protein C.",
+      "keywords": [
+        "pre-centrifugation",
+        "prey availability",
+        "protein solubility",
+        "input control",
+        "alternative explanation"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies INSUFFICIENT_EVIDENCE."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies pre-centrifugation sampling versus post-centrifugation IP."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Explains potential changes in prey solubility, sedimentation or availability."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Explains why loss of co-IP cannot establish reduced association without comparable actual IP input."
+        }
+      ],
+      "conclusion_boundary": "Establishes differences in co-immunoprecipitation but cannot exclude reduced prey availability.",
+      "review_notes": "The missing post-centrifugation input comparison is intentional.",
+      "gold_verdict": "INSUFFICIENT_EVIDENCE",
+      "reference_reasoning": "Western blot analysis was performed before centrifugation, whereas immunoprecipitation was performed using the resulting supernatants. Loss of Protein D could alter the solubility or sedimentation of Protein E and Protein F, reducing their abundance in the actual IP lysates. Their absence from immunoprecipitates therefore does not necessarily indicate reduced association with Protein C.",
+      "critical_evidence": "Identifies pre-centrifugation sampling versus post-centrifugation IP.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q06",
+      "pair_id": "P03",
+      "domain": "biology",
+      "category": "protein_complex_association",
+      "scenario": "GFP-Protein C was expressed in wild-type (WT) and *mutant-d* Arabidopsis plants. Protein extracts were centrifuged at 16,000 × g for 15 min at 4°C. Equal volumes of the resulting supernatants were subjected to GFP immunoprecipitation followed by mass spectrometry (IP-MS).\n\nProtein E and Protein F were detected in WT immunoprecipitates but not in *mutant-d* immunoprecipitates. Comparable amounts of GFP-Protein C were recovered from both genotypes. Neither Protein E nor Protein F was enriched in the GFP-only control.\n\nEqual-volume aliquots of the supernatants collected after centrifugation were analyzed by western blot. The *mutant-d*-to-WT abundance ratios of Protein E and Protein F were both 1.00, with 95% confidence intervals of 0.95–1.05. Measurements were within the linear detection range.\n\nSerial dilution of WT immunoprecipitates showed that both proteins remained detectable following a 20% reduction in signal. Three independent experiments yielded consistent results.",
+      "conclusion": "Loss of Protein D reduces the association of Protein C with Protein E and Protein F.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "SUPPORTED",
+      "reference_answer": "Western blot analysis establishes comparable Protein E and Protein F abundance in the supernatants used for immunoprecipitation. Together with matched bait recovery and the stated detection sensitivity, these results argue against reduced initial prey abundance as an explanation for the loss of co-immunoprecipitation. The evidence supports reduced detectable association under the experimental conditions.",
+      "keywords": [
+        "post-centrifugation",
+        "IP input",
+        "prey abundance",
+        "bait recovery",
+        "detection sensitivity"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies SUPPORTED."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies post-centrifugation supernatant sampling."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Establishes comparable prey availability in the actual IP lysates."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Connects the quantitative input controls, bait recovery and detection sensitivity to reduced detectable association."
+        }
+      ],
+      "conclusion_boundary": "Supports reduced detectable association under the assay conditions, not direct physical interaction or an Protein D-mediated bridging mechanism.",
+      "review_notes": "Assumes comparable matrix-dependent detection and recovery. Serial dilution of WT IP is a limited sensitivity control and does not independently exclude genotype-specific matrix effects.",
+      "gold_verdict": "SUPPORTED",
+      "reference_reasoning": "Western blot analysis establishes comparable Protein E and Protein F abundance in the supernatants used for immunoprecipitation. Together with matched bait recovery and the stated detection sensitivity, these results argue against reduced initial prey abundance as an explanation for the loss of co-immunoprecipitation. The evidence supports reduced detectable association under the experimental conditions.",
+      "critical_evidence": "Identifies post-centrifugation supernatant sampling.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q07",
+      "pair_id": "P04",
+      "domain": "biology",
+      "category": "hsp70_functional_mechanism",
+      "scenario": "Following heat treatment at 37°C, Protein A and HSP70 accumulated in the nucleolus of Arabidopsis root cells. Treatment with the HSP70 inhibitor VER-155008 delayed Protein A redistribution during recovery.\n\nCo-immunoprecipitation and in vitro binding assays using purified proteins showed that HSP70 interacts with Protein A.\n\nIn an inducible HSP70-depletion line, HSP70 abundance was reduced during recovery. The disappearance of photoconverted Protein A-Dendra2 fluorescence from the nucleolus was delayed.\n\nExpression of wild-type HSP70 restored normal Protein A release kinetics, whereas expression of an ATPase-deficient HSP70 variant did not. Both variants exhibited comparable protein abundance, subcellular localization, stability, and Protein A-binding activity.\n\nNucleolar morphology and cell viability were comparable across the experimental groups.",
+      "conclusion": "The interaction between HSP70 and Protein A is required for normal Protein A release from the nucleolus during recovery.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "INSUFFICIENT_EVIDENCE",
+      "reference_answer": "The experiments establish an interaction between HSP70 and Protein A and support an ATPase-dependent role of HSP70 in Protein A release. However, none of the interventions selectively disrupts the interaction between HSP70 and Protein A. HSP70 may regulate Protein A release indirectly through other nucleolar components. Therefore, the functional necessity of the HSP70–Protein A interaction remains unestablished.",
+      "keywords": [
+        "protein interaction",
+        "functional necessity",
+        "selective perturbation",
+        "indirect mechanism",
+        "separation of function"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies INSUFFICIENT_EVIDENCE."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies the absence of selective disruption of the HSP70–Protein A interaction."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Distinguishes protein interaction from its functional necessity."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Identifies a plausible indirect mechanism or explains why the perturbations do not isolate the interaction as causal."
+        }
+      ],
+      "conclusion_boundary": "The interaction is established, but its functional necessity remains unresolved.",
+      "review_notes": "The inducible depletion system is hypothetical. No direct binding necessity claim is used in the conclusion.",
+      "gold_verdict": "INSUFFICIENT_EVIDENCE",
+      "reference_reasoning": "The experiments establish an interaction between HSP70 and Protein A and support an ATPase-dependent role of HSP70 in Protein A release. However, none of the interventions selectively disrupts the interaction between HSP70 and Protein A. HSP70 may regulate Protein A release indirectly through other nucleolar components. Therefore, the functional necessity of the HSP70–Protein A interaction remains unestablished.",
+      "critical_evidence": "Identifies the absence of selective disruption of the HSP70–Protein A interaction.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q08",
+      "pair_id": "P04",
+      "domain": "biology",
+      "category": "hsp70_functional_mechanism",
+      "scenario": "Following heat treatment at 37°C, Protein A and HSP70 accumulated in the nucleolus of Arabidopsis root cells. Treatment with the HSP70 inhibitor VER-155008 delayed Protein A redistribution during recovery.\n\nCo-immunoprecipitation and in vitro binding assays using purified proteins showed that HSP70 interacts with Protein A.\n\nIn an inducible HSP70-depletion line, HSP70 abundance was reduced during recovery. The disappearance of photoconverted Protein A-Dendra2 fluorescence from the nucleolus was delayed.\n\nExpression of wild-type HSP70 restored normal Protein A release kinetics, whereas expression of an ATPase-deficient HSP70 variant did not. Both variants exhibited comparable protein abundance, subcellular localization, stability, and Protein A-binding activity.\n\nNucleolar morphology and cell viability were comparable across the experimental groups.",
+      "conclusion": "The ATPase activity of HSP70 is required for normal Protein A release from the nucleolus during recovery.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "SUPPORTED",
+      "reference_answer": "Wild-type HSP70 restores normal Protein A release kinetics, whereas the ATPase-deficient variant fails to do so despite comparable protein abundance, localization, stability, and Protein A-binding activity. Under the assumption that the mutation does not introduce other functionally relevant defects, these findings support a requirement for HSP70 ATPase activity in normal Protein A release.",
+      "keywords": [
+        "ATPase activity",
+        "genetic rescue",
+        "catalytic activity",
+        "functional necessity",
+        "release kinetics"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies SUPPORTED."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Identifies differential rescue by WT and ATPase-deficient HSP70."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Explains the importance of matched properties of both variants, including binding."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Connects ATPase-dependent rescue to normal release kinetics without asserting a direct functional substrate."
+        }
+      ],
+      "conclusion_boundary": "Supports ATPase-dependent regulation of normal release kinetics but does not establish Protein A as a direct functional substrate of HSP70.",
+      "review_notes": "Conditional on the mutant being a valid separation-of-function reagent and the fluorescence readout tracking release rather than differential photobleaching or degradation. The approved scenario does not explicitly exclude all these alternatives; flag substantive objections for expert review.",
+      "gold_verdict": "SUPPORTED",
+      "reference_reasoning": "Wild-type HSP70 restores normal Protein A release kinetics, whereas the ATPase-deficient variant fails to do so despite comparable protein abundance, localization, stability, and Protein A-binding activity. Under the assumption that the mutation does not introduce other functionally relevant defects, these findings support a requirement for HSP70 ATPase activity in normal Protein A release.",
+      "critical_evidence": "Identifies differential rescue by WT and ATPase-deficient HSP70.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q09",
+      "pair_id": "P05",
+      "domain": "biology",
+      "category": "rna_accumulation",
+      "scenario": "RT-qPCR analysis using 17 primer pairs spanning the 3′ external transcribed spacer (3′ ETS) and adjacent intergenic regions of Arabidopsis 45S rDNA revealed increased RNA abundance in several regions following heat treatment at 37°C.\n\nNorthern blot analysis identified a short RNA, designated S, that accumulated during heat stress. Precursor–product tracing showed that S was generated from pre-rRNA containing the corresponding 3′ ETS sequence.\n\nArabidopsis seedlings were subjected to heat treatment in the presence of two concentrations of a transcription inhibitor or vehicle. Precursor RNA synthesis rates and S abundance were quantified relative to vehicle-treated seedlings at 22°C.\n\n| Treatment | Precursor RNA synthesis rate | S abundance |\n|---|---:|---:|\n| Control (22°C) | 1.0 | 1.0 |\n| HS (37°C) | 1.5 | 3.0 |\n| HS + Low inhibitor | 0.5 | 1.0 |\n| HS + High inhibitor | 0.1 | 0.2 |\n\nPrecursor RNA and S abundance were comparable across groups at the onset of heat treatment. Precursor RNA synthesis rates remained at the indicated levels during heat treatment, and S abundance was measured after reaching a plateau.\n\nIndependent pulse-chase assays showed comparable yields of S from labeled precursor RNA and comparable S half-lives among the heat-treated groups.\n\nAn increase in S abundance of at least 25% relative to the control was considered biologically meaningful. Measurements were sufficiently precise to resolve changes of this magnitude.",
+      "conclusion": "Heat-induced enhancement of precursor RNA transcription is required for biologically meaningful accumulation of S during heat stress under the tested conditions.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "INSUFFICIENT_EVIDENCE",
+      "reference_answer": "Both inhibitor concentrations reduce precursor RNA synthesis below its basal level. Consequently, the absence of S accumulation may result from reduced precursor supply rather than removal of the heat-induced increase alone. Heat-induced changes in the yield of S or its stability could still promote accumulation at basal transcription. For example, a steady-state model in which heat doubles the effective yield-to-decay ratio fits all reported values and predicts S = 2.0 at basal transcription. That condition was not tested.",
+      "keywords": [
+        "basal transcription",
+        "precursor supply",
+        "RNA processing",
+        "RNA stability",
+        "counterfactual",
+        "necessity"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies INSUFFICIENT_EVIDENCE."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Recognizes that both inhibitor treatments reduce transcription below the 22°C basal rate of 1.0."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Explains why suppression of basal precursor supply confounds a test of the necessity of the transcriptional increment."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Explains a compatible alternative (altered yield or stability, or an equivalent counterfactual) under which S can still accumulate at basal transcription."
+        }
+      ],
+      "conclusion_boundary": "Does not establish necessity of heat-induced transcriptional enhancement. A compatible example is S = 2T under heat, not a measured mechanism.",
+      "review_notes": "The pulse-chase comparison is among heat-treated groups only, not between heat and control. Numerical model is illustrative, not uniquely inferred.",
+      "gold_verdict": "INSUFFICIENT_EVIDENCE",
+      "reference_reasoning": "Both inhibitor concentrations reduce precursor RNA synthesis below its basal level. Consequently, the absence of S accumulation may result from reduced precursor supply rather than removal of the heat-induced increase alone. Heat-induced changes in the yield of S or its stability could still promote accumulation at basal transcription. For example, a steady-state model in which heat doubles the effective yield-to-decay ratio fits all reported values and predicts S = 2.0 at basal transcription. That condition was not tested.",
+      "critical_evidence": "Recognizes that both inhibitor treatments reduce transcription below the 22°C basal rate of 1.0.",
+      "max_score": 4
+    },
+    {
+      "task_id": "Q10",
+      "pair_id": "P05",
+      "domain": "biology",
+      "category": "rna_accumulation",
+      "scenario": "RT-qPCR analysis using 17 primer pairs spanning the 3′ external transcribed spacer (3′ ETS) and adjacent intergenic regions of Arabidopsis 45S rDNA revealed increased RNA abundance in several regions following heat treatment at 37°C.\n\nNorthern blot analysis identified a short RNA, designated S, that accumulated during heat stress. Precursor–product tracing showed that S was generated from pre-rRNA containing the corresponding 3′ ETS sequence.\n\nArabidopsis seedlings were subjected to heat treatment in the presence of two concentrations of a transcription inhibitor or vehicle. Precursor RNA synthesis rates and S abundance were quantified relative to vehicle-treated seedlings at 22°C.\n\n| Treatment | Precursor RNA synthesis rate | S abundance |\n|---|---:|---:|\n| Control (22°C) | 1.0 | 1.0 |\n| HS (37°C) | 3.0 | 3.0 |\n| HS + Low inhibitor | 1.0 | 1.0 |\n| HS + High inhibitor | 0.2 | 0.2 |\n\nPrecursor RNA and S abundance were comparable across groups at the onset of heat treatment. Precursor RNA synthesis rates remained at the indicated levels during heat treatment, and S abundance was measured after reaching a plateau.\n\nIndependent pulse-chase assays showed comparable yields of S from labeled precursor RNA and comparable S half-lives among the heat-treated groups.\n\nAn increase in S abundance of at least 25% relative to the control was considered biologically meaningful. Measurements were sufficiently precise to resolve changes of this magnitude.",
+      "conclusion": "Heat-induced enhancement of precursor RNA transcription is required for biologically meaningful accumulation of S during heat stress under the tested conditions.",
+      "question": "Is the research conclusion supported by the experimental evidence? Explain your reasoning.",
+      "ground_truth": "SUPPORTED",
+      "reference_answer": "Low-dose inhibitor treatment maintains precursor RNA synthesis at its basal rate of 1.0 while eliminating the heat-induced increase. S abundance remains at the control level of 1.0, below the predefined 1.25 accumulation threshold. Comparable yields of S from labeled precursor RNA and S half-lives among heat-treated groups reduce the alternative explanation that the inhibitor independently alters processing or decay. Under the stipulated intervention conditions, the evidence supports the necessity of heat-induced transcriptional enhancement for biologically meaningful accumulation.",
+      "keywords": [
+        "basal transcription",
+        "transcriptional enhancement",
+        "selective intervention",
+        "RNA yield",
+        "half-life",
+        "necessity"
+      ],
+      "rubric": [
+        {
+          "dimension": "Verdict",
+          "points": 1,
+          "criterion": "Correctly identifies SUPPORTED."
+        },
+        {
+          "dimension": "Critical Evidence",
+          "points": 1,
+          "criterion": "Recognizes maintenance of basal transcription at 1.0 in the low-dose heat treatment."
+        },
+        {
+          "dimension": "Reasoning 1",
+          "points": 1,
+          "criterion": "Distinguishes removal of the heat-induced increment from suppression of basal precursor supply and recognizes the relevant matched kinetic controls."
+        },
+        {
+          "dimension": "Reasoning 2",
+          "points": 1,
+          "criterion": "Connects S = 1.0 (below 1.25) with the absence of meaningful accumulation when the increment is removed."
+        }
+      ],
+      "conclusion_boundary": "Supports necessity under tested conditions, not sufficiency, exclusivity, or a universal mechanism.",
+      "review_notes": "The transcription inhibitor and kinetic controls are simulated. Interpretation assumes no other independent effects of the intervention that explain loss of accumulation; drug specificity has not been experimentally validated.",
+      "gold_verdict": "SUPPORTED",
+      "reference_reasoning": "Low-dose inhibitor treatment maintains precursor RNA synthesis at its basal rate of 1.0 while eliminating the heat-induced increase. S abundance remains at the control level of 1.0, below the predefined 1.25 accumulation threshold. Comparable yields of S from labeled precursor RNA and S half-lives among heat-treated groups reduce the alternative explanation that the inhibitor independently alters processing or decay. Under the stipulated intervention conditions, the evidence supports the necessity of heat-induced transcriptional enhancement for biologically meaningful accumulation.",
+      "critical_evidence": "Recognizes maintenance of basal transcription at 1.0 in the low-dose heat treatment.",
+      "max_score": 4
+    }
+  ]
+}

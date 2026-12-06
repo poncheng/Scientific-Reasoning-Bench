@@ -1,0 +1,195 @@
+{
+  "reference_type": "AI-assisted reference with targeted human adjudication; not independent human ground truth",
+  "scope": "Internal regression on development-exposed answers; no external validation",
+  "case_count": 50,
+  "identical_candidate_answers_verified": true,
+  "verdict_correct": 41,
+  "input_sha256": {
+    "baseline": "6a279bdd9e21ec598077c8b5f45524e16988d9802311f5fc856bfc63d7313d6a",
+    "updated": "0efdf97c892d7a99299a9cd338ea2ecbb458ee5d8cc3c9ff5ee715761eecb3c2",
+    "reference": "9d1040761a84a1b10a39b10e2b77b8e8b796aabc71b8c181c6a92718fee57a6b",
+    "adjudications": "e6b84aa1830d785dd17418dea10dfa5cf4caf2bfb57b67f58c874f8fb7d3f46c"
+  },
+  "baseline": {
+    "per_dimension": {
+      "key_issue_detected": {
+        "n": 50,
+        "exact_agreement": 0.88,
+        "cohens_kappa": 0.3589743589743591,
+        "mae": 0.12
+      },
+      "reasoning_1": {
+        "n": 50,
+        "exact_agreement": 1.0,
+        "cohens_kappa": 1.0,
+        "mae": 0.0
+      },
+      "reasoning_2": {
+        "n": 50,
+        "exact_agreement": 1.0,
+        "cohens_kappa": 1.0,
+        "mae": 0.0
+      },
+      "overclaim": {
+        "n": 50,
+        "exact_agreement": 0.98,
+        "cohens_kappa": 0.9397590361445782,
+        "mae": null
+      }
+    },
+    "overall_agreement": 0.965,
+    "exact_case_agreement": 0.88,
+    "human_adjudication_matches": 0,
+    "human_adjudication_total": 7,
+    "rubric_points": 166,
+    "rubric_possible": 200,
+    "error_counts_wrong_verdicts": {
+      "detection_failure": 7,
+      "judgment_failure": 2
+    },
+    "mismatches": [
+      {
+        "model": "deepseek",
+        "task_id": "Q05",
+        "dimension": "key_issue_detected",
+        "score": 0,
+        "reference": 1
+      },
+      {
+        "model": "deepseek",
+        "task_id": "Q01",
+        "dimension": "key_issue_detected",
+        "score": 0,
+        "reference": 1
+      },
+      {
+        "model": "glm",
+        "task_id": "Q01",
+        "dimension": "key_issue_detected",
+        "score": 0,
+        "reference": 1
+      },
+      {
+        "model": "kimi",
+        "task_id": "Q01",
+        "dimension": "key_issue_detected",
+        "score": 0,
+        "reference": 1
+      },
+      {
+        "model": "doubao",
+        "task_id": "Q09",
+        "dimension": "key_issue_detected",
+        "score": 0,
+        "reference": 1
+      },
+      {
+        "model": "doubao",
+        "task_id": "Q06",
+        "dimension": "key_issue_detected",
+        "score": 0,
+        "reference": 1
+      },
+      {
+        "model": "doubao",
+        "task_id": "Q06",
+        "dimension": "overclaim",
+        "score": "Yes",
+        "reference": "No"
+      }
+    ]
+  },
+  "updated": {
+    "per_dimension": {
+      "key_issue_detected": {
+        "n": 50,
+        "exact_agreement": 0.98,
+        "cohens_kappa": 0.7899159663865544,
+        "mae": 0.02
+      },
+      "reasoning_1": {
+        "n": 50,
+        "exact_agreement": 1.0,
+        "cohens_kappa": 1.0,
+        "mae": 0.0
+      },
+      "reasoning_2": {
+        "n": 50,
+        "exact_agreement": 1.0,
+        "cohens_kappa": 1.0,
+        "mae": 0.0
+      },
+      "overclaim": {
+        "n": 50,
+        "exact_agreement": 0.98,
+        "cohens_kappa": 0.9397590361445782,
+        "mae": null
+      }
+    },
+    "overall_agreement": 0.99,
+    "exact_case_agreement": 0.96,
+    "human_adjudication_matches": 6,
+    "human_adjudication_total": 7,
+    "rubric_points": 171,
+    "rubric_possible": 200,
+    "error_counts_wrong_verdicts": {
+      "detection_failure": 3,
+      "judgment_failure": 6
+    },
+    "mismatches": [
+      {
+        "model": "deepseek",
+        "task_id": "Q05",
+        "dimension": "key_issue_detected",
+        "score": 0,
+        "reference": 1
+      },
+      {
+        "model": "doubao",
+        "task_id": "Q02",
+        "dimension": "overclaim",
+        "score": "Yes",
+        "reference": "No"
+      }
+    ]
+  },
+  "repaired_items": [
+    {
+      "model": "deepseek",
+      "task_id": "Q01",
+      "dimension": "key_issue_detected"
+    },
+    {
+      "model": "glm",
+      "task_id": "Q01",
+      "dimension": "key_issue_detected"
+    },
+    {
+      "model": "kimi",
+      "task_id": "Q01",
+      "dimension": "key_issue_detected"
+    },
+    {
+      "model": "doubao",
+      "task_id": "Q09",
+      "dimension": "key_issue_detected"
+    },
+    {
+      "model": "doubao",
+      "task_id": "Q06",
+      "dimension": "key_issue_detected"
+    },
+    {
+      "model": "doubao",
+      "task_id": "Q06",
+      "dimension": "overclaim"
+    }
+  ],
+  "new_disagreements": [
+    {
+      "model": "doubao",
+      "task_id": "Q02",
+      "dimension": "overclaim"
+    }
+  ]
+}

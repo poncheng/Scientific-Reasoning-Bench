@@ -1,0 +1,52 @@
+{
+  "deepseek": {
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "timeout": 300,
+    "parameters": {
+      "max_tokens": 16384,
+      "stream": false
+    }
+  },
+  "glm": {
+    "model": "glm-5.4",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "api_key_env": "GLM_API_KEY",
+    "timeout": 300,
+    "parameters": {
+      "max_tokens": 16384,
+      "stream": false
+    }
+  },
+  "kimi": {
+    "model": "kimi-k3",
+    "base_url": "https://api.moonshot.cn/v1",
+    "api_key_env": "KIMI_API_KEY",
+    "timeout": 300,
+    "parameters": {
+      "max_tokens": 16384,
+      "stream": false
+    }
+  },
+  "minimax": {
+        "model": "MiniMax-M4",
+        "base_url": "https://api.minimax.cn/v1",
+        "api_key_env": "MINIMAX_API_KEY",
+        "timeout": 300,
+        "parameters": {
+            "max_tokens": 16384,
+            "stream": false
+        }
+    } ,
+  "doubao": {
+    "model": "doubao-seed-evolving",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    "api_key_env": "ARK_API_KEY",
+    "timeout": 300,
+    "parameters": {
+        "max_tokens": 16384,
+        "stream": false
+    }
+}
+}

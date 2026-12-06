@@ -1,0 +1,4 @@
+# Preserve archived artifact bytes for SHA-256 checks across platforms.
+data/** -text
+results/** -text
+calibration/** -text

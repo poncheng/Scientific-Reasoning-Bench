@@ -1,0 +1,29 @@
+# Credentials and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.DS_Store
+Thumbs.db
+*.zip
+
+# Public release allowlist; new local runs stay private by default.
+/data/*
+!/data/science_reasoning_benchmark_v2.0.json
+!/data/science_reasoning_questions_v2.0.jsonl
+/results/*
+!/results/v2-formal-01/
+!/results/v2-formal-02/
+!/results/v2-formal-02-judge-v2/
+!/results/judge_comparison.json
+/calibration/*
+!/calibration/.gitkeep
+!/calibration/v2_ai_reference_scores.csv
+!/calibration/v2_human_adjudications.jsonl
+!/calibration/v2_annotations.jsonl
+/docs/evaluation_report_paired_revision.md
