@@ -134,7 +134,7 @@ def main():
     speed_order = sorted(models, key=lambda m: mean(latencies[m]))
     averages = [mean(latencies[m]) for m in speed_order]
     medians = [median(latencies[m]) for m in speed_order]
-    fig, ax = plt.subplots(figsize=(8.6,4.7))
+    fig, ax = plt.subplots(figsize=(8.6,5.2))
     y = list(range(len(speed_order)))
     for i, (values, color, label) in enumerate([(averages, BLUE, 'Mean'), (medians, GRAY, 'Median')]):
         bars = ax.barh([j+(i-.5)*.30 for j in y], values, height=.27, color=color, label=label)
@@ -144,11 +144,11 @@ def main():
     ax.set_xlabel('Full-response latency (seconds; lower is better)')
     ax.grid(axis='x', alpha=.18); style(ax)
     ax.set_title('Model response latency', loc='left', pad=12)
-    ax.legend(loc='lower left', bbox_to_anchor=(0,-.23), ncol=2, frameon=False)
+    fig.legend(loc='lower left', bbox_to_anchor=(.19,.135), ncol=2, frameon=False, borderaxespad=0)
     n_text = f'{len(next(iter(latencies.values())))} responses per model' if len({len(v) for v in latencies.values()}) == 1 else f'{len(new)} responses in total'
     fig.text(.125,.065,f'{n_text}; recorded during the original API run, excluding judge calls.',fontsize=9)
     fig.text(.125,.02,'Latency includes API/network overhead and generation; not time to first token or tokens per second.',fontsize=8.5,color='#52606D')
-    fig.subplots_adjust(bottom=.29,left=.19); save(fig,out,'03_response_latency')
+    fig.subplots_adjust(bottom=.33,left=.19); save(fig,out,'03_response_latency')
 
     # Figure 4: agreement against the hybrid reference, not human accuracy.
     fields=['key_issue_detected','reasoning_1','reasoning_2','overclaim']
@@ -156,18 +156,18 @@ def main():
     vals=[]
     for version in ('baseline','updated'):
         r=report[version]; vals.append([100*r['per_dimension'][f]['exact_agreement'] for f in fields]+[100*r['overall_agreement']])
-    fig,ax=plt.subplots(figsize=(9,5.0))
+    fig,ax=plt.subplots(figsize=(9,5.4))
     for i,(v,color,label) in enumerate(zip(vals,[GRAY,BLUE],['Judge V1','Judge V2'])):
         bars=ax.barh([j+(i-.5)*.30 for j in range(5)],v,height=.27,color=color,label=label)
         ax.bar_label(bars,labels=[f'{x:g}%' for x in v],padding=3,fontsize=9)
     ax.set_yticks(range(5),labels); ax.invert_yaxis(); ax.set_xlim(0,116); ax.set_xticks(range(0,101,20))
     ax.set_xlabel('Agreement with hybrid reference (%)'); ax.grid(axis='x',alpha=.18); style(ax)
-    ax.set_title('Judge prompt optimization',loc='left',pad=12); ax.legend(loc='lower left',bbox_to_anchor=(0,-.23),ncol=2,frameon=False)
+    ax.set_title('Judge prompt optimization',loc='left',pad=12); fig.legend(loc='lower left',bbox_to_anchor=(.23,.135),ncol=2,frameon=False,borderaxespad=0)
     b,u=report['baseline'],report['updated']; k1=b['per_dimension']['key_issue_detected']['cohens_kappa']; k2=u['per_dimension']['key_issue_detected']['cohens_kappa']
     fmt=lambda x: 'N/A' if x is None else f'{x:.3f}'
     fig.text(.125,.065,f"Human-adjudicated items matched: {b['human_adjudication_matches']}/{b['human_adjudication_total']} → {u['human_adjudication_matches']}/{u['human_adjudication_total']}; critical evidence κ: {fmt(k1)} → {fmt(k2)}",fontsize=9)
     fig.text(.125,.015,'AI-assisted reference with targeted human adjudication; internal regression, not independent validation.',fontsize=8.5,color='#52606D')
-    fig.subplots_adjust(bottom=.30,left=.23); save(fig,out,'04_judge_optimization')
+    fig.subplots_adjust(bottom=.33,left=.23); save(fig,out,'04_judge_optimization')
 
     # Figure 5: change in label distribution on the same wrong verdicts.
     fig,ax=plt.subplots(figsize=(8.6,3.6))
