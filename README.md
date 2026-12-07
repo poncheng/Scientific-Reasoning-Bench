@@ -100,7 +100,7 @@ Wrong verdicts are classified as **detection failure** (Critical Evidence = 0) o
 | MiniMax (`MiniMax-M4`) | 5/5 | 5/5 | 5/5 | 10/10 | 40 |
 | DeepSeek (`deepseek-flash`) | 3/5 | 3/5 | 5/5 | 8/10 | 33 |
 | GLM (`glm-5.4`) | 3/5 | 3/5 | 5/5 | 8/10 | 35 |
-| Kimi (`kimi-k3.1-pro`) | 3/5 | 3/5 | 5/5 | 8/10 | 33 |
+| Kimi (`kimi-k3`) | 3/5 | 3/5 | 5/5 | 8/10 | 33 |
 | Doubao (`doubao-seed-evolving-latest-version`) | 2/5 | 2/5 | 5/5 | 7/10 | 30 |
 
 Model identifiers are those recorded in the formal run. Pair and Insufficient accuracy coincide here only because every Supported control was passed. The five underlying pairs are evaluated repeatedly across models, not 25 independent scientific problems.
