@@ -1,3 +1,9 @@
+# Current evaluation update (2026-12-07)
+
+The new `public-formal-v3` run directly evaluates the published v2.0-public.1 dataset. It replaces Kimi K3 with Kimi K3.1 Pro for the current five-provider comparison. All seven supplied run artifacts are preserved unchanged. Figures 1–3 and the current report use the new run; figures 4–5 are explicitly historical. The prior evaluation report and figures are archived separately. The dataset and historical judge reference/comparison remain unchanged. The current-run score/explanation inconsistency is documented, not silently corrected. New runs remain ignored by default except the seven explicit current-run files.
+
+---
+
 # Public release v2.0-public.1
 
 ## Scope and provenance

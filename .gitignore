@@ -27,3 +27,14 @@ Thumbs.db
 !/calibration/v2_human_adjudications.jsonl
 !/calibration/v2_annotations.jsonl
 /docs/evaluation_report_paired_revision.md
+
+# Verified live run on the public dataset
+!/results/public-formal-v3/
+/results/public-formal-v3/*
+!/results/public-formal-v3/manifest.json
+!/results/public-formal-v3/raw_results.jsonl
+!/results/public-formal-v3/graded_results.jsonl
+!/results/public-formal-v3/per_item.csv
+!/results/public-formal-v3/summary.json
+!/results/public-formal-v3/report.md
+!/results/public-formal-v3/error_cases.csv

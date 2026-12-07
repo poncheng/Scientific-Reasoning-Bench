@@ -1,0 +1,193 @@
+[
+  {
+    "model_name": "deepseek",
+    "attempted": 10,
+    "valid_verdicts": 10,
+    "rubric_scored": 10,
+    "verdict_accuracy_valid": 1.0,
+    "verdict_accuracy_all_attempts": 1.0,
+    "supported_accuracy_valid": 1.0,
+    "insufficient_accuracy_valid": 1.0,
+    "supported_valid": 5,
+    "supported_attempted": 5,
+    "insufficient_valid": 5,
+    "insufficient_attempted": 5,
+    "rubric_mean_out_of_4": 3.8,
+    "rubric_points": 38,
+    "rubric_possible_scored": 40,
+    "rubric_possible_all": 40,
+    "key_issue_rate": 0.9,
+    "reasoning_mean_out_of_2": 1.9,
+    "pair_accuracy_complete": 1.0,
+    "complete_pairs": 5,
+    "attempted_pairs": 5,
+    "status_counts": {
+      "ok": 10
+    },
+    "error_counts": {
+      "correct": 9,
+      "correct_verdict_weak_reasoning": 1
+    },
+    "overclaim_counts": {
+      "No": 9,
+      "Yes": 1
+    },
+    "self_judged_count": 10,
+    "wrong_verdicts_with_valid_judge": 0,
+    "detection_failure_fraction": null,
+    "judgment_failure_fraction": null
+  },
+  {
+    "model_name": "glm",
+    "attempted": 10,
+    "valid_verdicts": 10,
+    "rubric_scored": 10,
+    "verdict_accuracy_valid": 0.7,
+    "verdict_accuracy_all_attempts": 0.7,
+    "supported_accuracy_valid": 1.0,
+    "insufficient_accuracy_valid": 0.4,
+    "supported_valid": 5,
+    "supported_attempted": 5,
+    "insufficient_valid": 5,
+    "insufficient_attempted": 5,
+    "rubric_mean_out_of_4": 3.1,
+    "rubric_points": 31,
+    "rubric_possible_scored": 40,
+    "rubric_possible_all": 40,
+    "key_issue_rate": 0.9,
+    "reasoning_mean_out_of_2": 1.5,
+    "pair_accuracy_complete": 0.4,
+    "complete_pairs": 5,
+    "attempted_pairs": 5,
+    "status_counts": {
+      "ok": 10
+    },
+    "error_counts": {
+      "correct": 7,
+      "detection_failure": 1,
+      "judgment_failure": 2
+    },
+    "overclaim_counts": {
+      "No": 7,
+      "Yes": 3
+    },
+    "self_judged_count": 0,
+    "wrong_verdicts_with_valid_judge": 3,
+    "detection_failure_fraction": 0.3333333333333333,
+    "judgment_failure_fraction": 0.6666666666666666
+  },
+  {
+    "model_name": "kimi",
+    "attempted": 10,
+    "valid_verdicts": 10,
+    "rubric_scored": 10,
+    "verdict_accuracy_valid": 0.9,
+    "verdict_accuracy_all_attempts": 0.9,
+    "supported_accuracy_valid": 1.0,
+    "insufficient_accuracy_valid": 0.8,
+    "supported_valid": 5,
+    "supported_attempted": 5,
+    "insufficient_valid": 5,
+    "insufficient_attempted": 5,
+    "rubric_mean_out_of_4": 3.8,
+    "rubric_points": 38,
+    "rubric_possible_scored": 40,
+    "rubric_possible_all": 40,
+    "key_issue_rate": 1.0,
+    "reasoning_mean_out_of_2": 1.9,
+    "pair_accuracy_complete": 0.8,
+    "complete_pairs": 5,
+    "attempted_pairs": 5,
+    "status_counts": {
+      "ok": 10
+    },
+    "error_counts": {
+      "correct": 9,
+      "judgment_failure": 1
+    },
+    "overclaim_counts": {
+      "No": 9,
+      "Yes": 1
+    },
+    "self_judged_count": 0,
+    "wrong_verdicts_with_valid_judge": 1,
+    "detection_failure_fraction": 0.0,
+    "judgment_failure_fraction": 1.0
+  },
+  {
+    "model_name": "minimax",
+    "attempted": 10,
+    "valid_verdicts": 10,
+    "rubric_scored": 10,
+    "verdict_accuracy_valid": 1.0,
+    "verdict_accuracy_all_attempts": 1.0,
+    "supported_accuracy_valid": 1.0,
+    "insufficient_accuracy_valid": 1.0,
+    "supported_valid": 5,
+    "supported_attempted": 5,
+    "insufficient_valid": 5,
+    "insufficient_attempted": 5,
+    "rubric_mean_out_of_4": 3.9,
+    "rubric_points": 39,
+    "rubric_possible_scored": 40,
+    "rubric_possible_all": 40,
+    "key_issue_rate": 0.9,
+    "reasoning_mean_out_of_2": 2.0,
+    "pair_accuracy_complete": 1.0,
+    "complete_pairs": 5,
+    "attempted_pairs": 5,
+    "status_counts": {
+      "ok": 10
+    },
+    "error_counts": {
+      "correct": 9,
+      "correct_verdict_weak_reasoning": 1
+    },
+    "overclaim_counts": {
+      "No": 10
+    },
+    "self_judged_count": 0,
+    "wrong_verdicts_with_valid_judge": 0,
+    "detection_failure_fraction": null,
+    "judgment_failure_fraction": null
+  },
+  {
+    "model_name": "doubao",
+    "attempted": 10,
+    "valid_verdicts": 10,
+    "rubric_scored": 10,
+    "verdict_accuracy_valid": 0.7,
+    "verdict_accuracy_all_attempts": 0.7,
+    "supported_accuracy_valid": 1.0,
+    "insufficient_accuracy_valid": 0.4,
+    "supported_valid": 5,
+    "supported_attempted": 5,
+    "insufficient_valid": 5,
+    "insufficient_attempted": 5,
+    "rubric_mean_out_of_4": 2.9,
+    "rubric_points": 29,
+    "rubric_possible_scored": 40,
+    "rubric_possible_all": 40,
+    "key_issue_rate": 0.8,
+    "reasoning_mean_out_of_2": 1.4,
+    "pair_accuracy_complete": 0.4,
+    "complete_pairs": 5,
+    "attempted_pairs": 5,
+    "status_counts": {
+      "ok": 10
+    },
+    "error_counts": {
+      "correct": 7,
+      "judgment_failure": 1,
+      "detection_failure": 2
+    },
+    "overclaim_counts": {
+      "No": 7,
+      "Yes": 3
+    },
+    "self_judged_count": 0,
+    "wrong_verdicts_with_valid_judge": 3,
+    "detection_failure_fraction": 0.6666666666666666,
+    "judgment_failure_fraction": 0.3333333333333333
+  }
+]
