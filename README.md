@@ -103,6 +103,10 @@ Wrong verdicts are classified as **detection failure** (Critical Evidence = 0) o
 | Kimi (`kimi-k3`) | 3/5 | 3/5 | 5/5 | 8/10 | 33 |
 | Doubao (`doubao-seed-evolving-latest-version`) | 2/5 | 2/5 | 5/5 | 7/10 | 30 |
 
+**Update (2026-12-07): Kimi K3.1 Pro**
+
+Kimi K3.1 Pro was additionally evaluated on the anonymized public dataset using the V2 judge, achieving **80% Pair Accuracy (4/5)**, a **20% False Acceptance Rate**, and a **Rubric Score of 38/40**, with 100% grading coverage. These results are reported separately from the historical evaluation due to differences in dataset wording.
+
 Model identifiers are those recorded in the formal run. Pair and Insufficient accuracy coincide here only because every Supported control was passed. The five underlying pairs are evaluated repeatedly across models, not 25 independent scientific problems.
 
 ![Pair-level performance heatmap](docs/figures/02_pair_heatmap.png)
